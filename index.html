@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Midtrans Snap JS -->
+    <script type="text/javascript" src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-client-YourClientKey"></script>
     <!-- Custom CSS -->
     <link href="css/style.css" rel="stylesheet">
 </head>
@@ -18,7 +20,7 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="#">
-                <i class="fas fa-leaf text-success me-2"></i>
+                <img src="https://cdn-icons-png.flaticon.com/512/2919/2919558.png" alt="Nusa Tani Logo" style="width: 40px; height: 40px;" class="me-2">
                 <span class="brand-text">Nusa Tani</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -166,24 +168,39 @@
                     <div class="contact-info">
                         <div class="d-flex align-items-center mb-3">
                             <i class="fas fa-map-marker-alt me-3 fa-lg"></i>
-                            <span>Jl. Pertanian No. 123, Jakarta, Indonesia</span>
+                            <span>Jl. Raya Pertanian No. 88, Kelurahan Tani Makmur, Kecamatan Agronomi, Jakarta Selatan, DKI Jakarta 12340</span>
                         </div>
                         <div class="d-flex align-items-center mb-3">
                             <i class="fas fa-phone me-3 fa-lg"></i>
-                            <span>+62 21 1234 5678</span>
+                            <span>+62 21 7890 1234</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-whatsapp me-3 fa-lg"></i>
+                            <span>+62 812 3456 7890</span>
                         </div>
                         <div class="d-flex align-items-center mb-3">
                             <i class="fas fa-envelope me-3 fa-lg"></i>
                             <span>info@nusatani.co.id</span>
                         </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-globe me-3 fa-lg"></i>
+                            <span>www.nusatani.co.id</span>
+                        </div>
                         <div class="d-flex align-items-center">
                             <i class="fas fa-clock me-3 fa-lg"></i>
-                            <span>Senin - Jumat: 08:00 - 17:00 WIB</span>
+                            <span>Senin - Jumat: 08:00 - 17:00 WIB<br>Sabtu: 08:00 - 12:00 WIB</span>
                         </div>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Ikuti Kami</h5>
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin fa-2x"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-6 mt-4 mt-lg-0">
-                    <form class="bg-white p-4 rounded-3 text-dark">
+                    <form class="bg-white p-4 rounded-3 text-dark" id="contactForm">
                         <h4 class="mb-3">Kirim Pesan</h4>
                         <div class="mb-3">
                             <input type="text" class="form-control" placeholder="Nama Lengkap" required>
@@ -208,8 +225,36 @@
     <footer class="bg-dark text-white py-4">
         <div class="container">
             <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2919/2919558.png" alt="Nusa Tani Logo" style="width: 40px; height: 40px;" class="me-2">
+                        <span class="brand-text fs-4 fw-bold">Nusa Tani</span>
+                    </div>
+                    <p class="text-muted small">Platform terpercaya untuk komoditas pertanian berkualitas tinggi dari jantung nusantara. Memberdayakan petani Indonesia sejak 2020.</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h6 class="fw-bold mb-3">Tautan Cepat</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-muted text-decoration-none">Beranda</a></li>
+                        <li><a href="#commodities" class="text-muted text-decoration-none">Komoditas</a></li>
+                        <li><a href="#market" class="text-muted text-decoration-none">Harga Pasar</a></li>
+                        <li><a href="#news" class="text-muted text-decoration-none">Berita</a></li>
+                        <li><a href="#about" class="text-muted text-decoration-none">Tentang Kami</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-3">Kontak</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li><i class="fas fa-map-marker-alt me-2"></i>Jakarta Selatan, DKI Jakarta</li>
+                        <li><i class="fas fa-phone me-2"></i>+62 21 7890 1234</li>
+                        <li><i class="fas fa-envelope me-2"></i>info@nusatani.co.id</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row">
                 <div class="col-md-6">
-                    <p class="mb-0">&copy; 2024 Nusa Tani. All rights reserved.</p>
+                    <p class="mb-0 small">&copy; 2024 Nusa Tani. All rights reserved.</p>
                 </div>
                 <div class="col-md-6 text-md-end">
                     <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>

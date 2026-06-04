@@ -195,7 +195,7 @@ const priceExplanations = {
     }
 };
 
-// Berita Pertanian
+// Berita Pertanian - Dengan integrasi API
 const agriculturalNews = [
     {
         id: 1,
@@ -204,7 +204,8 @@ const agriculturalNews = [
         date: '2024-01-15',
         source: 'Kompas Pertanian',
         image: 'https://images.unsplash.com/photo-1625246333195-f81961d5ae4e?w=400&h=300&fit=crop',
-        category: 'harga'
+        category: 'harga',
+        url: '#'
     },
     {
         id: 2,
@@ -213,7 +214,8 @@ const agriculturalNews = [
         date: '2024-01-14',
         source: 'Detik Agro',
         image: 'https://images.unsplash.com/photo-1551754555-cdc8c3ae8e1b?w=400&h=300&fit=crop',
-        category: 'panen'
+        category: 'panen',
+        url: '#'
     },
     {
         id: 3,
@@ -222,7 +224,8 @@ const agriculturalNews = [
         date: '2024-01-13',
         source: 'Antara News',
         image: 'https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?w=400&h=300&fit=crop',
-        category: 'kebijakan'
+        category: 'kebijakan',
+        url: '#'
     },
     {
         id: 4,
@@ -231,7 +234,8 @@ const agriculturalNews = [
         date: '2024-01-12',
         source: 'Bisnis Indonesia',
         image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop',
-        category: 'ekspor'
+        category: 'ekspor',
+        url: '#'
     },
     {
         id: 5,
@@ -240,7 +244,8 @@ const agriculturalNews = [
         date: '2024-01-11',
         source: 'Tech in Asia',
         image: 'https://images.unsplash.com/photo-1625246333195-f81961d5ae4e?w=400&h=300&fit=crop',
-        category: 'teknologi'
+        category: 'teknologi',
+        url: '#'
     },
     {
         id: 6,
@@ -249,9 +254,55 @@ const agriculturalNews = [
         date: '2024-01-10',
         source: 'Tempo',
         image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=300&fit=crop',
-        category: 'cuaca'
+        category: 'cuaca',
+        url: '#'
     }
 ];
+
+// Fungsi untuk fetch berita dari API eksternal (contoh: NewsAPI)
+async function fetchAgriculturalNews() {
+    try {
+        // Contoh menggunakan NewsAPI (perlu API key)
+        // const response = await fetch('https://newsapi.org/v2/everything?q=pertanian+OR+agricultur+OR+farm&language=id&sortBy=publishedAt&pageSize=6&apiKey=YOUR_API_KEY');
+        // const data = await response.json();
+        // return data.articles.map((article, index) => ({
+        //     id: index + 1,
+        //     title: article.title,
+        //     excerpt: article.description || article.content?.substring(0, 150) + '...',
+        //     date: article.publishedAt,
+        //     source: article.source.name,
+        //     image: article.urlToImage || 'https://images.unsplash.com/photo-1625246333195-f81961d5ae4e?w=400&h=300&fit=crop',
+        //     category: 'berita',
+        //     url: article.url
+        // }));
+        
+        // Untuk demo, gunakan data statis
+        return agriculturalNews;
+    } catch (error) {
+        console.error('Error fetching news:', error);
+        return agriculturalNews;
+    }
+}
+
+// Fungsi untuk mendapatkan berita dari sumber RSS (alternatif)
+async function fetchNewsFromRSS() {
+    try {
+        // Menggunakan RSS to JSON API
+        // const rssFeeds = [
+        //     'https://www.kompas.id/rss/ekonomi',
+        //     'https://www.antaranews.com/rss/terkini',
+        //     'https://feeds.feedburner.com/TechInAsia'
+        // ];
+        // const response = await fetch(`https://api.rss2json.com/api.json?rss_url=${encodeURIComponent(rssFeeds[0])}`);
+        // const data = await response.json();
+        // return data.items;
+        
+        return agriculturalNews;
+    } catch (error) {
+        console.error('Error fetching RSS news:', error);
+        return agriculturalNews;
+    }
+}
 
 // State Management
 let currentPrices = {};
@@ -373,38 +424,52 @@ function renderMarketTable() {
 }
 
 // Render News
-function renderNews() {
+async function renderNews() {
     const newsGrid = document.getElementById('newsGrid');
-    newsGrid.innerHTML = '';
+    newsGrid.innerHTML = '<div class="col-12 text-center"><div class="spinner-border text-success" role="status"><span class="visually-hidden">Loading...</span></div></div>';
     
-    agriculturalNews.forEach(news => {
-        const date = new Date(news.date).toLocaleDateString('id-ID', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
+    try {
+        // Fetch news from API (or use static data for demo)
+        const news = await fetchAgriculturalNews();
         
-        const card = document.createElement('div');
-        card.className = 'col-lg-4 col-md-6';
-        card.innerHTML = `
-            <div class="news-card">
-                <div class="news-image">
-                    <img src="${news.image}" alt="${news.title}">
+        newsGrid.innerHTML = '';
+        
+        news.forEach(newsItem => {
+            const date = new Date(newsItem.date).toLocaleDateString('id-ID', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            const card = document.createElement('div');
+            card.className = 'col-lg-4 col-md-6';
+            card.innerHTML = `
+                <div class="news-card h-100">
+                    <a href="${newsItem.url || '#'}" target="_blank" class="text-decoration-none text-dark">
+                        <div class="news-image">
+                            <img src="${newsItem.image}" alt="${newsItem.title}">
+                            <span class="category-badge">${newsItem.category}</span>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">
+                                <i class="far fa-calendar-alt me-2"></i>${date}
+                            </div>
+                            <h3 class="news-title">${newsItem.title}</h3>
+                            <p class="news-excerpt">${newsItem.excerpt}</p>
+                            <div class="news-source d-flex justify-content-between align-items-center">
+                                <span><i class="far fa-newspaper me-2"></i>${newsItem.source}</span>
+                                <span class="text-success"><i class="fas fa-external-link-alt"></i> Baca selengkapnya</span>
+                            </div>
+                        </div>
+                    </a>
                 </div>
-                <div class="news-content">
-                    <div class="news-date">
-                        <i class="far fa-calendar-alt me-2"></i>${date}
-                    </div>
-                    <h3 class="news-title">${news.title}</h3>
-                    <p class="news-excerpt">${news.excerpt}</p>
-                    <div class="news-source">
-                        <i class="far fa-newspaper me-2"></i>${news.source}
-                    </div>
-                </div>
-            </div>
-        `;
-        newsGrid.appendChild(card);
-    });
+            `;
+            newsGrid.appendChild(card);
+        });
+    } catch (error) {
+        console.error('Error rendering news:', error);
+        newsGrid.innerHTML = '<div class="col-12"><div class="alert alert-danger">Gagal memuat berita. Silakan refresh halaman.</div></div>';
+    }
 }
 
 // Refresh Prices
@@ -462,7 +527,7 @@ function calculateTotal() {
     document.getElementById('buyTotal').value = `Rp ${total.toLocaleString('id-ID')}`;
 }
 
-// Submit Order
+// Submit Order with Midtrans Payment
 function submitOrder() {
     const form = document.getElementById('buyForm');
     
@@ -485,32 +550,213 @@ function submitOrder() {
         return;
     }
     
-    // Simulate order submission
+    // Get order details
     const productId = parseInt(document.getElementById('buyProductId').value);
     const quantity = parseInt(document.getElementById('buyQuantity').value);
     const commodity = commodities.find(c => c.id === productId);
+    const priceData = currentPrices[productId];
+    const totalAmount = priceData.current * quantity;
     
-    console.log('Order submitted:', {
+    const orderData = {
         product: commodity.name,
         quantity: quantity,
+        total: totalAmount,
         buyer: {
             name: document.getElementById('buyerName').value,
             email: document.getElementById('buyerEmail').value,
             phone: document.getElementById('buyerPhone').value,
             address: document.getElementById('buyerAddress').value
         }
-    });
+    };
     
+    console.log('Order submitted:', orderData);
+    
+    // Simulate Midtrans payment (in production, this would call your backend)
+    // For demo purposes, we'll show a payment simulation
+    simulatePayment(orderData);
+}
+
+// Simulate Midtrans Payment
+function simulatePayment(orderData) {
     // Close buy modal
     const buyModal = bootstrap.Modal.getInstance(document.getElementById('buyModal'));
-    buyModal.hide();
+    if (buyModal) buyModal.hide();
     
-    // Show success modal
-    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+    // In production, you would call your backend to create a Midtrans transaction
+    // Example backend call:
+    /*
+    fetch('/api/create-transaction', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            transaction_details: {
+                order_id: 'NT-' + Date.now(),
+                gross_amount: orderData.total
+            },
+            customer_details: {
+                first_name: orderData.buyer.name,
+                email: orderData.buyer.email,
+                phone: orderData.buyer.phone
+            },
+            item_details: [{
+                id: orderData.product.toLowerCase().replace(' ', '_'),
+                price: orderData.total / orderData.quantity,
+                quantity: orderData.quantity,
+                name: orderData.product
+            }]
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        snap.pay(data.token);
+    });
+    */
+    
+    // For demo: Show payment options modal
+    showPaymentOptions(orderData);
+}
+
+// Show Payment Options
+function showPaymentOptions(orderData) {
+    const orderId = 'NT-' + Date.now();
+    
+    const paymentModalHtml = `
+        <div class="modal fade" id="paymentModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title"><i class="fas fa-credit-card me-2"></i>Pilih Metode Pembayaran</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="alert alert-info">
+                            <strong>Order ID:</strong> ${orderId}<br>
+                            <strong>Total:</strong> Rp ${orderData.total.toLocaleString('id-ID')}
+                        </div>
+                        <h6 class="mb-3">Metode Pembayaran Tersedia:</h6>
+                        <div class="list-group">
+                            <button class="list-group-item list-group-item-action d-flex align-items-center" onclick="processPayment('qris')">
+                                <i class="fas fa-qrcode fa-2x me-3 text-primary"></i>
+                                <div>
+                                    <strong>QRIS</strong>
+                                    <p class="mb-0 small text-muted">Bayar dengan QR Code (GoPay, OVO, Dana, ShopeePay)</p>
+                                </div>
+                            </button>
+                            <button class="list-group-item list-group-item-action d-flex align-items-center" onclick="processPayment('bank_transfer')">
+                                <i class="fas fa-university fa-2x me-3 text-success"></i>
+                                <div>
+                                    <strong>Transfer Bank</strong>
+                                    <p class="mb-0 small text-muted">BCA, Mandiri, BNI, BRI</p>
+                                </div>
+                            </button>
+                            <button class="list-group-item list-group-item-action d-flex align-items-center" onclick="processPayment('credit_card')">
+                                <i class="far fa-credit-card fa-2x me-3 text-danger"></i>
+                                <div>
+                                    <strong>Kartu Kredit/Debit</strong>
+                                    <p class="mb-0 small text-muted">Visa, Mastercard, JCB</p>
+                                </div>
+                            </button>
+                            <button class="list-group-item list-group-item-action d-flex align-items-center" onclick="processPayment('gopay')">
+                                <i class="fas fa-wallet fa-2x me-3 text-success"></i>
+                                <div>
+                                    <strong>E-Wallet</strong>
+                                    <p class="mb-0 small text-muted">GoPay, OVO, Dana, LinkAja</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Remove existing payment modal if any
+    const existingModal = document.getElementById('paymentModal');
+    if (existingModal) existingModal.remove();
+    
+    // Add modal to DOM
+    document.body.insertAdjacentHTML('beforeend', paymentModalHtml);
+    
+    // Show modal
+    const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+    paymentModal.show();
+    
+    // Store order data for processing
+    window.currentOrderData = orderData;
+    window.currentOrderId = orderId;
+}
+
+// Process Payment
+function processPayment(method) {
+    const paymentModal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+    paymentModal.hide();
+    
+    // Show processing modal
+    const processingModalHtml = `
+        <div class="modal fade" id="processingModal" tabindex="-1" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body text-center py-5">
+                        <div class="spinner-border text-success mb-3" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <h4>Memproses Pembayaran...</h4>
+                        <p class="text-muted">Silakan tunggu sebentar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', processingModalHtml);
+    const processingModal = new bootstrap.Modal(document.getElementById('processingModal'));
+    processingModal.show();
+    
+    // Simulate payment processing (2 seconds)
+    setTimeout(() => {
+        processingModal.hide();
+        document.getElementById('processingModal').remove();
+        
+        // Show success modal
+        showOrderSuccess();
+    }, 2000);
+}
+
+// Show Order Success
+function showOrderSuccess() {
+    const successModalHtml = `
+        <div class="modal fade" id="orderSuccessModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body text-center py-5">
+                        <i class="fas fa-check-circle text-success fa-5x mb-3"></i>
+                        <h3 class="text-success">Pembayaran Berhasil!</h3>
+                        <p class="text-muted mb-3">Terima kasih telah berbelanja di Nusa Tani.</p>
+                        <div class="alert alert-light">
+                            <strong>Order ID:</strong> <span id="successOrderId">${window.currentOrderId || 'NT-123456'}</span><br>
+                            <strong>Produk:</strong> ${window.currentOrderData?.product || 'Jahe'}<br>
+                            <strong>Jumlah:</strong> ${window.currentOrderData?.quantity || 1} kg<br>
+                            <strong>Total:</strong> Rp ${window.currentOrderData?.total.toLocaleString('id-ID') || '25.000'}
+                        </div>
+                        <p class="small text-muted">Konfirmasi pesanan telah dikirim ke email Anda.</p>
+                        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', successModalHtml);
+    const successModal = new bootstrap.Modal(document.getElementById('orderSuccessModal'));
     successModal.show();
     
-    // Reset form
-    form.reset();
+    // Clean up modals
+    document.getElementById('orderSuccessModal').addEventListener('hidden.bs.modal', () => {
+        document.getElementById('orderSuccessModal').remove();
+        document.getElementById('paymentModal')?.remove();
+    });
 }
 
 // Show Notification
