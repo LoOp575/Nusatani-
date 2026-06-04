@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusa Tani - Platform Komoditas Pertanian Indonesia</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-leaf text-success me-2"></i>
+                <span class="brand-text">Nusa Tani</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#commodities">Komoditas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#market">Harga Pasar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">Berita</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Tentang Kami</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-success text-white px-4 ms-2" href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">Menghubungkan Petani Indonesia dengan Pasar Global</h1>
+                    <p class="hero-subtitle">Platform terpercaya untuk komoditas pertanian berkualitas tinggi dari jantung nusantara</p>
+                    <div class="hero-buttons">
+                        <a href="#commodities" class="btn btn-primary btn-lg me-3">Lihat Produk</a>
+                        <a href="#market" class="btn btn-outline-success btn-lg">Cek Harga</a>
+                    </div>
+                    <div class="hero-stats mt-5">
+                        <div class="row">
+                            <div class="col-4">
+                                <h3 class="stat-number">500+</h3>
+                                <p class="stat-label">Petani Mitra</p>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="stat-number">50+</h3>
+                                <p class="stat-label">Produk</p>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="stat-number">20+</h3>
+                                <p class="stat-label">Kota Pengiriman</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1625246333195-f81961d5ae4e?w=600&h=400&fit=crop" alt="Petani Indonesia" class="img-fluid rounded-3 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?w=600&h=400&fit=crop" alt="Tentang Nusa Tani" class="img-fluid rounded-3 shadow">
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <h2 class="section-title">Tentang Nusa Tani</h2>
+                    <p class="lead">Nusa Tani adalah perusahaan kecil yang berdedikasi untuk memberdayakan petani Indonesia dengan menghubungkan mereka langsung ke pasar.</p>
+                    <p>Kami menyediakan platform yang transparan dan adil untuk perdagangan komoditas pertanian seperti jahe, kencur, jagung, beras, singkong, lada, kunyit, dan berbagai produk pertanian lainnya.</p>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Harga kompetitif dan transparan</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Kualitas produk terjamin</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Pengiriman cepat dan aman</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Memberdayakan petani lokal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commodities Section -->
+    <section id="commodities" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Komoditas Unggulan</h2>
+                <p class="text-muted">Produk pertanian pilihan terbaik dari petani Indonesia</p>
+            </div>
+            <div class="row g-4" id="commoditiesGrid">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Price Section -->
+    <section id="market" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Harga Pasar Real-Time</h2>
+                <p class="text-muted">Update harga komoditas pertanian terkini dengan analisis pasar</p>
+                <button class="btn btn-primary mt-2" onclick="refreshPrices()">
+                    <i class="fas fa-sync-alt me-2"></i>Refresh Harga
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover bg-white rounded-3 shadow-sm">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Komoditas</th>
+                            <th>Harga Saat Ini (Rp/kg)</th>
+                            <th>Perubahan 24h</th>
+                            <th>Tren</th>
+                            <th>Penjelasan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marketTable">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="alert alert-info mt-4">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Catatan:</strong> Harga diperbarui secara real-time dari berbagai sumber pasar. Penjelasan perubahan harga didasarkan pada analisis berita dan kondisi pasar terkini.
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Berita Pertanian</h2>
+                <p class="text-muted">Informasi terkini seputar dunia pertanian Indonesia</p>
+            </div>
+            <div class="row g-4" id="newsGrid">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-success text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Hubungi Kami</h2>
+                    <p class="mb-4">Tertarik untuk bekerja sama atau menjadi mitra petani? Hubungi kami sekarang!</p>
+                    <div class="contact-info">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-map-marker-alt me-3 fa-lg"></i>
+                            <span>Jl. Pertanian No. 123, Jakarta, Indonesia</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-phone me-3 fa-lg"></i>
+                            <span>+62 21 1234 5678</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-envelope me-3 fa-lg"></i>
+                            <span>info@nusatani.co.id</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-clock me-3 fa-lg"></i>
+                            <span>Senin - Jumat: 08:00 - 17:00 WIB</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <form class="bg-white p-4 rounded-3 text-dark">
+                        <h4 class="mb-3">Kirim Pesan</h4>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" class="form-control" placeholder="Nomor Telepon">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="4" placeholder="Pesan Anda" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Nusa Tani. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Buy Modal -->
+    <div class="modal fade" id="buyModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-shopping-cart me-2"></i>Pembelian <span id="buyProductName"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="buyForm">
+                        <input type="hidden" id="buyProductId">
+                        <div class="mb-3">
+                            <label class="form-label">Harga per kg</label>
+                            <input type="text" class="form-control" id="buyPrice" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Jumlah (kg)</label>
+                            <input type="number" class="form-control" id="buyQuantity" min="1" value="1" required onchange="calculateTotal()">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Total Harga</label>
+                            <input type="text" class="form-control" id="buyTotal" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="buyerName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="buyerEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nomor Telepon</label>
+                            <input type="tel" class="form-control" id="buyerPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Alamat Pengiriman</label>
+                            <textarea class="form-control" id="buyerAddress" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-success" onclick="submitOrder()">
+                        <i class="fas fa-check me-2"></i>Konfirmasi Pembelian
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-5">
+                    <i class="fas fa-check-circle text-success fa-5x mb-3"></i>
+                    <h3 class="text-success">Pesanan Berhasil!</h3>
+                    <p class="text-muted">Terima kasih telah berbelanja di Nusa Tani. Kami akan segera memproses pesanan Anda.</p>
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
